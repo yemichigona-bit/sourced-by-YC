@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourced by YC — What do you want to see?</title>
+  <meta name="claude:search" content="A dark, minimal sourcing request page where visitors name the product they want, such as a phone, games console or camera, or tap a suggestion chip, add the price they would pay, then lock in the request with an optional email. Black background, translucent card, white button. Also known as a wishlist, product request form or drop request page." />
+  <style>
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background: #000;
+      color: #fff;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: 100%; max-width: 28rem; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 { margin: 0; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.025em; }
+    .sub { margin: .75rem 0 0; font-size: .875rem; color: rgb(255 255 255 / .7); }
+    .tiny { margin: .5rem 0 0; font-size: .75rem; color: rgb(255 255 255 / .5); }
+
+    .card {
+      border: 1px solid rgb(255 255 255 / .1);
+      background: rgb(255 255 255 / .05);
+      border-radius: 1rem;
+      padding: 1.25rem;
+    }
+    form { display: grid; gap: .75rem; }
+    label { font-size: .875rem; color: rgb(255 255 255 / .8); }
+    .opt { color: rgb(255 255 255 / .4); }
+
+    .money { position: relative; }
+    .money span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: rgb(255 255 255 / .5); pointer-events: none; }
+    .money input { padding-left: 2rem !important; }
+    input[type=text], input[type=email] {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      color: #fff;
+      background: rgb(0 0 0 / .4);
+      border: 1px solid rgb(255 255 255 / .1);
+      border-radius: .75rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input::placeholder { color: rgb(255 255 255 / .4); }
+    input:focus { border-color: rgb(255 255 255 / .3); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip {
+      font: inherit;
+      font-size: .8125rem;
+      color: rgb(255 255 255 / .75);
+      background: rgb(0 0 0 / .4);
+      border: 1px solid rgb(255 255 255 / .1);
+      border-radius: 999px;
+      padding: .4rem .9rem;
+      min-height: 40px;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    @media (pointer: coarse) { .chip { min-height: 44px; } }
+    .chip:hover { border-color: rgb(255 255 255 / .3); color: #fff; }
+    .chip[aria-pressed=true] { background: #fff; color: #000; border-color: #fff; }
+
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    button[type=submit] {
+      width: 100%;
+      font: inherit;
+      font-weight: 500;
+      color: #000;
+      background: #fff;
+      border: 0;
+      border-radius: .75rem;
+      padding: .75rem;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    button[type=submit]:hover { background: rgb(255 255 255 / .9); }
+    button[type=submit]:disabled { opacity: .6; cursor: default; }
+
+    .msg { margin: 0; font-size: .875rem; }
+    .msg:empty { display: none; }
+    .ok { color: #86efac; }
+    .err { color: #fca5a5; }
+    .note { margin: 0; font-size: .75rem; color: rgb(255 255 255 / .5); }
+    footer { margin-top: 1rem; text-align: center; font-size: .75rem; color: rgb(255 255 255 / .4); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sourced by YC</h1>
+      <p class="sub">Name it. Set your price. We'll source it.</p>
+      <p class="tiny">We hunt for the best price so you don't have to.</p>
+    </header>
+
+    <div class="card">
+      <form id="wish" novalidate>
+        <!-- Web3Forms: this key is public by design; it can only send this form to the owner's inbox -->
+        <input type="hidden" name="access_key" value="8711bb57-2adf-4ea8-9026-2a4da68d2a02" />
+        <input type="hidden" name="subject" value="New request: Sourced by YC" />
+        <input type="hidden" name="from_name" value="Sourced by YC" />
+        <label for="item">What are you looking for?</label>
+        <input id="item" name="item" type="text" maxlength="120" autocomplete="off"
+               placeholder="e.g. iPhone 18 Pro, 256GB" required />
+
+        <div class="chips" role="group" aria-label="Popular picks">
+          <button type="button" class="chip">iPhone 18</button>
+          <button type="button" class="chip">PS5</button>
+          <button type="button" class="chip">Cameras</button>
+          <button type="button" class="chip">AirPods</button>
+          <button type="button" class="chip">Trainers</button>
+          <button type="button" class="chip">Watches</button>
+          <button type="button" class="chip">Nintendo Switch</button>
+          <button type="button" class="chip">Drones</button>
+        </div>
+
+        <label for="price">Your price <span class="opt">(optional — what would you pay?)</span></label>
+        <div class="money">
+          <span aria-hidden="true">£</span>
+          <input id="price" name="price" type="text" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="e.g. 450" />
+        </div>
+
+        <label for="email">Email <span class="opt">(optional — we'll let you know once it's sourced)</span></label>
+        <input id="email" name="email" type="email" maxlength="254" placeholder="you@email.com" />
+
+        <!-- Spam trap: real people never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label for="company">Company</label>
+          <input id="company" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" id="submit">Lock it in</button>
+        <p class="msg" id="status" role="status" aria-live="polite"></p>
+        <p class="note">No spam. One request at a time.</p>
+      </form>
+    </div>
+
+    <footer>© 2026 YC Vigil</footer>
+  </main>
+
+  <script>
+    // Submissions are emailed to the owner by Web3Forms. Set to "" for preview mode (sends nothing).
+    const ENDPOINT = "https://api.web3forms.com/submit";
+
+    const form = document.getElementById("wish");
+    const item = document.getElementById("item");
+    const email = document.getElementById("email");
+    const price = document.getElementById("price");
+    const btn = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const chips = [...document.querySelectorAll(".chip")];
+
+    // Tapping a chip fills the box; tapping it again clears it. Typing deselects chips.
+    chips.forEach(chip => chip.addEventListener("click", () => {
+      const on = chip.getAttribute("aria-pressed") === "true";
+      chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      if (!on) { chip.setAttribute("aria-pressed", "true"); item.value = chip.textContent; }
+      else item.value = "";
+      item.focus();
+    }));
+    item.addEventListener("input", () => {
+      chips.forEach(c => c.setAttribute("aria-pressed", String(c.textContent === item.value.trim())));
+    });
+
+    // The £ is already shown, so keep the box to digits and one decimal point.
+    price.addEventListener("input", () => {
+      const clean = price.value.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+      if (clean !== price.value) price.value = clean;
+    });
+
+    function say(text, kind) { status.textContent = text; status.className = "msg " + (kind || ""); }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const want = item.value.trim();
+      if (want.length < 2) { say("Tell us what you want to see first.", "err"); item.focus(); return; }
+      const priceRaw = price.value.trim().replace(/[£,\s]/g, "");
+      if (priceRaw && !/^\d{1,6}(\.\d{1,2})?$/.test(priceRaw)) { say("Price should be a number, like 450.", "err"); price.focus(); return; }
+      price.value = priceRaw;
+      if (email.value && !email.checkValidity()) { say("That email doesn't look right.", "err"); email.focus(); return; }
+      if (form.botcheck.value) return; // bot filled the trap: quietly drop it
+
+      btn.disabled = true; btn.textContent = "Locking it in...";
+      say("");
+      try {
+        if (ENDPOINT) {
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: new FormData(form),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+        }
+        say("Locked in. We'll let you know once we've sourced " + want + (priceRaw ? " for £" + priceRaw + " or less." : "."), "ok");
+        form.reset();
+        chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      } catch {
+        say("Something went wrong. Try again in a sec.", "err");
+      } finally {
+        btn.disabled = false; btn.textContent = "Lock it in";
+      }
+    });
+  </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
