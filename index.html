@@ -143,8 +143,8 @@
 
         <!-- Shown only when the request is for a Fire Stick -->
         <label class="extra" id="fs-box" for="fs" hidden>
-          <input id="fs" name="yemis_fire_stick" type="checkbox" value="Yes" />
-          <span><strong>Yemi's Fire Stick</strong><br /><span class="opt">Comes set up and ready to go: connected, updated and apps installed.</span></span>
+          <input id="fs" name="yemsons_pre_setup_stick" type="checkbox" value="Yes" />
+          <span><strong>Yemson's Pre-Setup Stick</strong><br /><span class="opt">Comes set up and ready to go: connected, updated and apps installed.</span></span>
         </label>
 
         <label for="price">Your price <span class="opt">(optional — what would you pay?)</span></label>
@@ -182,7 +182,7 @@
     const fsBox = document.getElementById("fs-box");
     const fs = document.getElementById("fs");
 
-    // Show the "Yemi's Fire Stick" option only when they're asking for a Fire Stick.
+    // Show the "Yemson's Pre-Setup Stick" option only when they're asking for a Fire Stick.
     function syncFireStick() {
       const isFS = /fire\s*stick|firestick|fire\s*tv/i.test(item.value);
       fsBox.hidden = !isFS;
