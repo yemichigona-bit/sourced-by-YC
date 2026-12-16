@@ -83,6 +83,7 @@
       transition: border-color .15s, color .15s, background .15s;
     }
     @media (pointer: coarse) { .chip { min-height: 44px; } }
+    .chip.feature { border-color: rgb(255 255 255 / .6); color: #fff; }
     .chip:hover { border-color: rgb(255 255 255 / .3); color: #fff; }
     .chip[aria-pressed=true] { background: #fff; color: #000; border-color: #fff; }
 
@@ -130,7 +131,7 @@
                placeholder="e.g. iPhone 18 Pro, 256GB" required />
 
         <div class="chips" role="group" aria-label="Popular picks">
-          <button type="button" class="chip">Fire Stick</button>
+          <button type="button" class="chip feature">Fire Stick</button>
           <button type="button" class="chip">iPhone 18</button>
           <button type="button" class="chip">PS5</button>
           <button type="button" class="chip">Cameras</button>
