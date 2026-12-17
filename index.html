@@ -154,8 +154,8 @@
           <input id="price" name="price" type="text" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="e.g. 450" />
         </div>
 
-        <label for="email">Email <span class="opt">(optional — we'll let you know once it's sourced)</span></label>
-        <input id="email" name="email" type="email" maxlength="254" placeholder="you@email.com" />
+        <label for="email">Email <span class="opt">(so we can let you know once it's sourced)</span></label>
+        <input id="email" name="email" type="email" maxlength="254" placeholder="you@email.com" autocomplete="email" required />
 
         <!-- Spam trap: real people never see or fill this -->
         <div class="hp" aria-hidden="true">
@@ -222,7 +222,9 @@
       const priceRaw = price.value.trim().replace(/[£,\s]/g, "");
       if (priceRaw && !/^\d{1,6}(\.\d{1,2})?$/.test(priceRaw)) { say("Price should be a number, like 450.", "err"); price.focus(); return; }
       price.value = priceRaw;
-      if (email.value && !email.checkValidity()) { say("That email doesn't look right.", "err"); email.focus(); return; }
+      email.value = email.value.trim();
+      if (!email.value) { say("Add your email so we can let you know.", "err"); email.focus(); return; }
+      if (!email.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { say("That email doesn't look right.", "err"); email.focus(); return; }
       if (form.botcheck.value) return; // bot filled the trap: quietly drop it
 
       btn.disabled = true; btn.textContent = "Locking it in...";
